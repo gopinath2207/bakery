@@ -1,0 +1,215 @@
+---
+// Nav.astro — Sticky frosted glass navigation with hand-drawn accents
+---
+
+<header id="site-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <nav class="flex items-center justify-between h-20" aria-label="Main navigation">
+      
+      <!-- Logo -->
+      <a href="/" class="flex flex-col group" aria-label="Sugandham Bakes & Cakes - Home">
+        <span class="font-accent text-2xl text-caramel leading-none tracking-wide group-hover:text-caramel-light transition-colors duration-300">
+          Sugandham
+        </span>
+        <span class="font-body text-xs text-espresso/60 tracking-[0.2em] uppercase mt-0.5">
+          Bakes &amp; Cakes
+        </span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="hidden md:flex items-center gap-10" role="list">
+        {[
+          { label: 'Our Bakes', href: '#products' },
+          { label: 'Schedule', href: '#schedule' },
+          { label: 'Our Story', href: '#story' },
+          { label: 'Find Us', href: '#find-us' },
+        ].map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="relative font-body text-espresso/80 hover:text-espresso text-sm tracking-wide transition-colors duration-200 nav-link"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-4">
+        <a
+          href="#find-us"
+          class="hidden sm:inline-flex btn-caramel text-sm py-2.5 px-6"
+          aria-label="Order Now"
+        >
+          <span>Order Now</span>
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="nav-toggle"
+          class="md:hidden flex flex-col gap-1.5 w-11 h-11 items-center justify-center rounded-full hover:bg-wheat/40 transition-colors duration-200"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="hamburger-line w-6 h-0.5 bg-espresso rounded-full transition-all duration-300 origin-center"></span>
+          <span class="hamburger-line w-4 h-0.5 bg-caramel rounded-full transition-all duration-300 ml-auto"></span>
+          <span class="hamburger-line w-6 h-0.5 bg-espresso rounded-full transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile drawer — anchored to bottom for thumb-friendliness on small phones -->
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 pointer-events-none"
+  aria-hidden="true"
+>
+  <!-- Backdrop -->
+  <div
+    id="menu-backdrop"
+    class="absolute inset-0 bg-espresso/40 backdrop-blur-sm opacity-0 transition-opacity duration-400"
+  ></div>
+
+  <!-- Drawer panel slides up from bottom -->
+  <div
+    id="menu-panel"
+    class="absolute bottom-0 left-0 right-0 bg-cream rounded-t-3xl pt-6 pb-safe-area-bottom shadow-2xl transform translate-y-full transition-transform duration-500 ease-out"
+    style="padding-bottom: max(2rem, env(safe-area-inset-bottom));"
+  >
+    <!-- Drag handle -->
+    <div class="w-10 h-1 bg-wheat-dark rounded-full mx-auto mb-8"></div>
+
+    <!-- Bakery logo in drawer -->
+    <div class="text-center mb-8">
+      <span class="font-accent text-3xl text-caramel">Sugandham</span>
+      <p class="font-body text-xs text-espresso/50 tracking-widest uppercase mt-1">Bakes &amp; Cakes · Anupuram</p>
+    </div>
+
+    <!-- Nav links — large touch targets -->
+    <nav class="px-8 space-y-1" aria-label="Mobile navigation">
+      {[
+        { label: 'Our Bakes', href: '#products', emoji: '🧁' },
+        { label: 'Baking Schedule', href: '#schedule', emoji: '⏰' },
+        { label: 'Our Story', href: '#story', emoji: '✨' },
+        { label: 'Find Us', href: '#find-us', emoji: '📍' },
+      ].map((link) => (
+        <a
+          href={link.href}
+          class="mobile-nav-link flex items-center gap-4 py-4 px-4 rounded-2xl font-body text-espresso text-lg hover:bg-wheat/40 active:bg-wheat/60 transition-colors duration-200 min-h-[56px]"
+        >
+          <span class="text-2xl" aria-hidden="true">{link.emoji}</span>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="px-8 mt-6">
+      <a
+        href="#find-us"
+        class="mobile-nav-link btn-caramel w-full justify-center text-base"
+      >
+        <span>🛒 Order Now</span>
+      </a>
+    </div>
+
+    <p class="text-center font-body text-xs text-espresso/40 mt-6 mb-2">
+      Fresh from the oven · Anupuram, Tamil Nadu
+    </p>
+  </div>
+</div>
+
+<style>
+  /* Hand-drawn underline on desktop nav hover */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 6px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 6'%3E%3Cpath d='M1 4 C15 1, 30 5, 45 3 S65 1, 79 4' stroke='%23C4862B' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const panel = document.getElementById('menu-panel');
+  const backdrop = document.getElementById('menu-backdrop');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+  const hamburgerLines = document.querySelectorAll('.hamburger-line');
+
+  // Scroll → frosted glass
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) {
+        nav?.classList.add('nav-frosted');
+      } else {
+        nav?.classList.remove('nav-frosted');
+      }
+    },
+    { threshold: 0 }
+  );
+  const heroSentinel = document.querySelector('#hero-sentinel');
+  if (heroSentinel) observer.observe(heroSentinel);
+
+  let isOpen = false;
+
+  function openMenu() {
+    isOpen = true;
+    menu?.removeAttribute('aria-hidden');
+    menu?.classList.remove('pointer-events-none');
+    backdrop?.classList.remove('opacity-0');
+    backdrop?.classList.add('opacity-100');
+    panel?.classList.remove('translate-y-full');
+    toggle?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+
+    // Animate hamburger to X
+    if (hamburgerLines[0]) hamburgerLines[0].classList.add('rotate-45', 'translate-y-2');
+    if (hamburgerLines[1]) hamburgerLines[1].classList.add('opacity-0', 'scale-x-0');
+    if (hamburgerLines[2]) hamburgerLines[2].classList.add('-rotate-45', '-translate-y-2');
+  }
+
+  function closeMenu() {
+    isOpen = false;
+    menu?.setAttribute('aria-hidden', 'true');
+    menu?.classList.add('pointer-events-none');
+    backdrop?.classList.add('opacity-0');
+    backdrop?.classList.remove('opacity-100');
+    panel?.classList.add('translate-y-full');
+    toggle?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+
+    // Reset hamburger
+    if (hamburgerLines[0]) hamburgerLines[0].classList.remove('rotate-45', 'translate-y-2');
+    if (hamburgerLines[1]) hamburgerLines[1].classList.remove('opacity-0', 'scale-x-0');
+    if (hamburgerLines[2]) hamburgerLines[2].classList.remove('-rotate-45', '-translate-y-2');
+  }
+
+  toggle?.addEventListener('click', () => {
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  backdrop?.addEventListener('click', closeMenu);
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Keyboard accessibility
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeMenu();
+  });
+</script>

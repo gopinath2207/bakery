@@ -1,0 +1,107 @@
+---
+// BaseLayout.astro — Foundation layout with SEO, PWA, and JSON-LD schema
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = 'Sugandham Bakes & Cakes — Artisan Bakery in Anupuram',
+  description = 'Handcrafted baked goods made with love in Anupuram. Discover our signature Dates Cake, Wheat Nuts Cupcakes, and Millet Dates Laddus — fresh from the oven daily.',
+  image = '/og-image.jpg',
+} = Astro.props;
+
+const siteUrl = 'https://sugandham-bakes.in';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Sugandham Bakes and Cakes",
+  "description": "Artisan bakery in Anupuram specializing in healthy and traditional baked goods",
+  "url": siteUrl,
+  "telephone": "+91-XXXXX-XXXXX",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Anupuram",
+    "addressLocality": "Anupuram",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "603127",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "12.5634",
+    "longitude": "80.1919"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "07:00",
+      "closes": "20:00"
+    }
+  ],
+  "servesCuisine": "Bakery",
+  "priceRange": "₹",
+  "hasMap": "https://maps.google.com/?q=Anupuram,Tamil+Nadu",
+  "sameAs": []
+};
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="keywords" content="bakery Anupuram, dates cake Anupuram, wheat cupcake, millet laddu, artisan bakery Tamil Nadu, Sugandham bakes, healthy bakery Anupuram, fresh bread Anupuram" />
+    <meta name="author" content="Sugandham Bakes and Cakes" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, siteUrl)} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Sugandham Bakes & Cakes" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, siteUrl)} />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#2D2926" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Sugandham" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts — preconnect for speed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+  </head>
+  <body class="grain-overlay">
+    <slot />
+  </body>
+</html>

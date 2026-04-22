@@ -1,0 +1,22 @@
+---
+// WaveDivider.astro — Organic SVG wave section dividers
+interface Props {
+  flip?: boolean;
+  color?: string;
+  topColor?: string;
+  class?: string;
+}
+const { flip = false, color = '#FAF6EE', topColor = 'transparent', class: className = '' } = Astro.props;
+---
+
+<div class={`w-full overflow-hidden leading-none ${className}`} style={`color: ${color};`} aria-hidden="true">
+  {flip ? (
+    <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16 md:h-24 rotate-180">
+      <path d="M0,60 C120,90 240,20 360,50 C480,80 600,10 720,40 C840,70 960,15 1080,45 C1200,75 1320,20 1440,55 L1440,100 L0,100 Z" fill="currentColor"/>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16 md:h-24">
+      <path d="M0,60 C120,90 240,20 360,50 C480,80 600,10 720,40 C840,70 960,15 1080,45 C1200,75 1320,20 1440,55 L1440,100 L0,100 Z" fill="currentColor"/>
+    </svg>
+  )}
+</div>

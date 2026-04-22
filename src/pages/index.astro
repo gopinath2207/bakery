@@ -1,0 +1,349 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import WaveDivider from '../components/WaveDivider.astro';
+import HandDrawnAccent from '../components/HandDrawnAccent.astro';
+import ProductCard from '../components/ProductCard.astro';
+import BakingSchedule from '../components/BakingSchedule.svelte';
+import { Image } from 'astro:assets';
+
+import datesCakeImg from '../assets/dates-cake.png';
+import wheatCupcakeImg from '../assets/wheat-cupcake.png';
+import milletLadduImg from '../assets/millet-laddu.png';
+---
+
+<BaseLayout>
+  <Nav />
+
+  <!-- Hero sentinel for nav scroll detection -->
+  <div id="hero-sentinel" class="absolute top-32 left-0 w-px h-px" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-cream">
+    <!-- Animated background blobs — GPU-composited, no blur filter to avoid scroll repaint -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-32 -right-32 w-[500px] h-[500px] animate-float" style="background: radial-gradient(circle, rgba(196,134,43,0.12) 0%, transparent 70%); will-change: transform; transform: translateZ(0);"></div>
+      <div class="absolute bottom-0 -left-24 w-96 h-96 animate-float" style="background: radial-gradient(circle, rgba(232,213,183,0.35) 0%, transparent 70%); animation-delay: 2s; will-change: transform; transform: translateZ(0);"></div>
+      <div class="absolute top-1/2 left-1/3 w-80 h-80 animate-float" style="background: radial-gradient(circle, rgba(138,154,91,0.10) 0%, transparent 70%); animation-delay: 4s; will-change: transform; transform: translateZ(0);"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-16 grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left: text -->
+      <div>
+        <p class="section-label mb-6 flex items-center gap-3">
+          <HandDrawnAccent type="star" class="w-5 h-5" />
+          Anupuram's Artisan Bakery
+          <HandDrawnAccent type="star" class="w-5 h-5" />
+        </p>
+
+        <h1 class="font-display font-light text-hero text-espresso mb-3 text-balance">
+          Baked with the<br>
+          <em class="font-semibold text-caramel not-italic">Sugandham</em><br>
+          of Home
+        </h1>
+
+        <HandDrawnAccent type="underline" class="mb-6" color="#C4862B" width="70%" />
+
+        <p class="font-body text-subhead text-espresso/70 leading-relaxed mb-10 max-w-lg text-balance">
+          Every morning in Anupuram, our ovens wake before dawn. We craft small-batch cakes, cupcakes, and laddus — each carrying the warmth and aroma of a grandmother's kitchen.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#products" class="btn-caramel">
+            <span>Explore Our Bakes</span>
+          </a>
+          <a href="#schedule" class="btn-outline">
+            ⏰ Today's Schedule
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="mt-12 flex flex-wrap gap-6 text-sm font-body text-espresso/60">
+          {['Fresh Daily', 'No Preservatives', 'Made in Anupuram'].map(t => (
+            <span class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-caramel inline-block"></span>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: hero image montage -->
+      <div class="relative hidden lg:block">
+        <!-- Main image — large blob shape -->
+        <div class="blob-shape overflow-hidden w-full aspect-square max-w-lg mx-auto shadow-2xl" style="transform: translateZ(0);">
+          <Image
+            src={datesCakeImg}
+            alt="Dates cake with butter cream frosting — Sugandham Bakes signature creation"
+            width={600}
+            height={600}
+            format="avif"
+            quality={90}
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Floating badge -->
+        <div class="absolute -bottom-4 -left-8 bg-vanilla rounded-2xl shadow-xl p-4 animate-float border border-wheat" style="animation-delay: 1s; will-change: transform; transform: translateZ(0);">
+          <p class="font-accent text-caramel text-lg leading-none">Fresh Today</p>
+          <p class="font-body text-xs text-espresso/60 mt-1">Next batch: 7 AM</p>
+        </div>
+
+        <!-- Small accent image -->
+        <div class="absolute -top-6 -right-6 w-32 h-32 rounded-2xl overflow-hidden shadow-lg border-4 border-cream rotate-6 hover:rotate-0 transition-transform duration-500">
+          <Image
+            src={milletLadduImg}
+            alt="Millet dates laddu"
+            width={128}
+            height={128}
+            format="avif"
+            quality={80}
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- SVG wave bottom -->
+    <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <WaveDivider color="#FDFDFD" />
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PRODUCTS SECTION
+  ════════════════════════════════════════════ -->
+  <section id="products" class="relative py-24 bg-vanilla">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <!-- Section header -->
+      <div class="text-center mb-16">
+        <p class="section-label mb-4">From Our Oven</p>
+        <h2 class="font-display text-headline font-light text-espresso">
+          Our <em class="not-italic font-semibold">Signature</em> Bakes
+        </h2>
+        <HandDrawnAccent type="underline" class="mx-auto mt-3" width="200px" />
+        <p class="font-body text-espresso/60 mt-5 max-w-xl mx-auto">
+          Small-batch, handcrafted every day with ingredients sourced for purity and taste.
+        </p>
+      </div>
+
+      <!-- Asymmetric product grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- Large card -->
+        <div class="md:col-span-5">
+          <ProductCard
+            title="Dates Cake with Butter Cream"
+            tagline="Our Signature Creation"
+            description="Sun-kissed Medjool dates folded into a tender crumb, crowned with whipped butter cream. Rich, naturally sweet, and impossible to resist."
+            badge="Best Seller"
+            image={datesCakeImg}
+            imageAlt="Close-up of Dates Cake with butter cream frosting at Sugandham Bakes Anupuram"
+            variant="tall"
+            index={0}
+          />
+        </div>
+
+        <!-- Right column: two stacked cards -->
+        <div class="md:col-span-7 grid grid-rows-2 gap-8">
+          <ProductCard
+            title="Wheat Nuts Cup Cake"
+            tagline="Wholesome & Hearty"
+            description="Stone-ground whole wheat, roasted walnuts, and a whisper of cinnamon. The cupcake that feels like a warm hug — and good for you too."
+            badge="Healthy Pick"
+            image={wheatCupcakeImg}
+            imageAlt="Wholesome wheat nuts cupcake from Sugandham Bakes Anupuram"
+            variant="wide"
+            index={1}
+          />
+
+          <ProductCard
+            title="Millet Dates Laddu"
+            tagline="Modern Tradition"
+            description="Ancient millet grains, hand-rolled with dates and seeds. A mindful snack born from generations of Tamil wisdom — now reimagined."
+            badge="New"
+            image={milletLadduImg}
+            imageAlt="Millet dates laddu energy balls from Sugandham Bakes Anupuram"
+            variant="wide"
+            index={2}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BAKING SCHEDULE SECTION (Svelte Island)
+  ════════════════════════════════════════════ -->
+  <section id="schedule" class="relative py-24 bg-cream-dark overflow-hidden">
+    <!-- Background dot pattern - pointer-events-none keeps it decorative only -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none" aria-hidden="true"
+      style="background-image: radial-gradient(circle at 1px 1px, #C4862B 1px, transparent 0); background-size: 28px 28px; transform: translateZ(0);">
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-14">
+        <p class="section-label mb-4">⏰ Live Updates</p>
+        <h2 class="font-display text-headline font-light text-espresso">
+          Today's <em class="not-italic font-semibold">Baking Schedule</em>
+        </h2>
+        <HandDrawnAccent type="underline" class="mx-auto mt-3" width="240px" />
+        <p class="font-body text-espresso/60 mt-5 max-w-lg mx-auto">
+          Know exactly when to visit for the freshest bake. Countdowns update in real time.
+        </p>
+      </div>
+
+      <!-- Svelte island — client:visible loads JS only when scrolled into view -->
+      <BakingSchedule client:visible />
+
+      <p class="text-center font-body text-sm text-espresso/40 mt-8">
+        * Schedule may vary on holidays. Call us to confirm.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       OUR STORY SECTION
+  ════════════════════════════════════════════ -->
+  <section id="story" class="relative py-28 bg-espresso overflow-hidden">
+    <!-- Decorative large text watermark -->
+    <p class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[20vw] font-bold text-vanilla/3 whitespace-nowrap pointer-events-none select-none" aria-hidden="true">
+      Sugandham
+    </p>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-6 lg:px-12 text-center">
+      <p class="section-label mb-6 text-caramel-light">Our Story</p>
+
+      <blockquote class="font-display text-3xl md:text-5xl font-light text-vanilla leading-tight mb-8 text-balance">
+        "In Anupuram, every sunrise smells of
+        <em class="font-semibold text-caramel-light not-italic">cardamom and caramel</em> —
+        and that is how we greet our neighbours."
+      </blockquote>
+
+      <HandDrawnAccent type="underline" class="mx-auto mb-10" color="#E8A94A" width="200px" />
+
+      <p class="font-body text-vanilla/70 text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+        Sugandham Bakes & Cakes began as a home kitchen experiment — a love letter to traditional Tamil sweets and the art of slow baking. Today, every dates cake, cupcake, and laddu we make carries that same spirit: no shortcuts, no preservatives, just honest ingredients and honest effort.
+      </p>
+
+      <div class="grid grid-cols-3 gap-8 max-w-xl mx-auto">
+        {[
+          { num: '100%', label: 'Natural Ingredients' },
+          { num: '3×', label: 'Daily Fresh Batches' },
+          { num: '∞', label: 'Made with Love' },
+        ].map(({ num, label }) => (
+          <div>
+            <p class="font-display text-4xl font-bold text-caramel-light">{num}</p>
+            <p class="font-body text-xs text-vanilla/50 mt-1 uppercase tracking-widest">{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FIND US SECTION
+  ════════════════════════════════════════════ -->
+  <section id="find-us" class="relative py-24 bg-cream overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: contact info -->
+        <div>
+          <p class="section-label mb-4">📍 Visit Us</p>
+          <h2 class="font-display text-headline font-light text-espresso mb-4">
+            Find Us in <em class="not-italic font-semibold text-caramel">Anupuram</em>
+          </h2>
+          <HandDrawnAccent type="underline" class="mb-8" width="220px" />
+
+          <!-- Address card -->
+          <div class="bg-vanilla rounded-2xl p-7 border border-wheat mb-6 shadow-sm">
+            <div class="space-y-4 font-body text-espresso/80">
+              <div class="flex items-start gap-3">
+                <span class="text-xl mt-0.5" aria-hidden="true">🏠</span>
+                <div>
+                  <p class="font-semibold text-espresso">Sugandham Bakes and Cakes</p>
+                  <p class="text-sm mt-1">Anupuram, Tamil Nadu — 603127</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xl" aria-hidden="true">🕐</span>
+                <p class="text-sm">Open daily: 7:00 AM – 8:00 PM</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xl" aria-hidden="true">📞</span>
+                <a href="tel:+91XXXXXXXXXX" class="text-sm text-caramel hover:underline">+91 XXXXX XXXXX</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="https://maps.google.com/?q=Anupuram,Tamil+Nadu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-caramel text-sm"
+              aria-label="Get directions to Sugandham Bakes on Google Maps"
+            >
+              <span>🗺️ Get Directions</span>
+            </a>
+            <a
+              href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'd%20like%20to%20order%20from%20Sugandham%20Bakes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline text-sm"
+              aria-label="Order via WhatsApp"
+            >
+              💬 WhatsApp Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: map embed placeholder -->
+        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-wheat aspect-video lg:aspect-square">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15563.52!2d80.19!3d12.56!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525b0e26e0871b%3A0x5588b4e41cf3b58d!2sAnupuram%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Sugandham Bakes and Cakes location in Anupuram, Tamil Nadu"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="bg-espresso py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-accent text-2xl text-caramel">Sugandham</p>
+        <p class="font-body text-xs text-vanilla/40 mt-1 tracking-widest uppercase">Bakes & Cakes · Anupuram</p>
+      </div>
+      <p class="font-body text-sm text-vanilla/40 text-center">
+        © {new Date().getFullYear()} Sugandham Bakes and Cakes. Crafted with love in Tamil Nadu.
+      </p>
+      <div class="flex gap-4">
+        <a href="#hero" class="font-body text-xs text-vanilla/40 hover:text-caramel transition-colors" aria-label="Back to top">↑ Top</a>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>
+
+<style>
+  /* Staggered reveal animations on scroll */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  section > div { animation: slideUp 0.7s ease both; }
+</style>

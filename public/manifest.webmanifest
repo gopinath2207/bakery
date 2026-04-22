@@ -1,0 +1,29 @@
+{
+  "name": "Sugandham Bakes & Cakes",
+  "short_name": "Sugandham",
+  "description": "Artisan bakery in Anupuram, Tamil Nadu — fresh baked goods daily.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDFDFD",
+  "theme_color": "#2D2926",
+  "lang": "en-IN",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any" }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Baking Schedule",
+      "url": "/#schedule",
+      "description": "Check today's fresh batch times"
+    },
+    {
+      "name": "Find Us",
+      "url": "/#find-us",
+      "description": "Get directions to our bakery"
+    }
+  ]
+}
